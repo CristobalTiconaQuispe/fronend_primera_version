@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -82,6 +83,8 @@ class _ReportesScreenState extends ConsumerState<ReportesScreen> {
 
     setState(() => _generando = true);
     try {
+      final fondo =
+          await rootBundle.load('assets/images/fondo_hoja_papel.png');
       final ticketRepo = ref.read(ticketRepositoryProvider);
       final tickets = await ticketRepo.getTickets(
         tecnicoId: _tecnicoSeleccionado!.id,
@@ -95,6 +98,7 @@ class _ReportesScreenState extends ConsumerState<ReportesScreen> {
         especialidad: _tecnicoSeleccionado!.especialidadNombre,
         fechaInicio: _fechaInicio,
         fechaFin: _fechaFin,
+        fondoBytes: fondo.buffer.asUint8List(),
       );
 
       if (mounted) {

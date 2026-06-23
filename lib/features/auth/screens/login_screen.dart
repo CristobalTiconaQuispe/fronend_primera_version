@@ -72,10 +72,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           child: Column(
             children: [
               SizedBox(height: ScreenSize.height(context) * 0.1),
-              Icon(
-                Icons.support_agent,
-                size: ScreenSize.isSmall(context) ? 64 : 80,
-                color: AppColors.primaryLight,
+              Image.asset(
+                'assets/images/logopos.png',
+                width: isSmall ? 80 : 100,
+                height: isSmall ? 80 : 100,
               ),
               SizedBox(height: isSmall ? 12 : 20),
               Text(

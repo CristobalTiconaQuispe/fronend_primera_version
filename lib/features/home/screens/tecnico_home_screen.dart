@@ -86,7 +86,7 @@ class TecnicoHomeScreen extends ConsumerWidget {
                       label: 'RESUELTOS',
                       valor: stats.resueltos,
                       color: Colors.green,
-                      icono: Icons.check_circle_outline,
+                      icono: Icons.groups_outlined,
                     ),
                     KpiCard(
                       label: 'URGENTES',
@@ -104,7 +104,7 @@ class TecnicoHomeScreen extends ConsumerWidget {
                       label: 'ATENDIDOS',
                       valor: stats.atendidos,
                       color: Colors.teal,
-                      icono: Icons.task_alt_outlined,
+                      icono: Icons.how_to_reg_outlined,
                     ),
                   ],
                 ),

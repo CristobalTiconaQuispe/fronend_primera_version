@@ -155,8 +155,19 @@ class TicketDetailScreen extends ConsumerWidget {
 
     if (ticket.estadoId == 2) {
       if (esAdmin) {
-        return _buildAccionColumna(context, ref, ticket,
-            'Marcar como resuelto', Icons.check_circle, AppColors.resueltoLight, 3);
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Cambiar estado', style: AppTextStyles.subtitleSemiBold(context)),
+            const SizedBox(height: 10),
+            _ActionButton(
+              icon: Icons.undo,
+              label: 'Volver a Pendiente',
+              color: AppColors.urgenteLight,
+              onTap: () => _confirmarVolverPendiente(context, ref, ticket.id),
+            ),
+          ],
+        );
       }
       if (esTecnicoAsignado) {
         return _buildAccionColumna(context, ref, ticket,
@@ -208,6 +219,36 @@ class TicketDetailScreen extends ConsumerWidget {
         style: AppTextStyles.bodyRegular(context, color: AppColors.textSecondary(context)),
       ),
     );
+  }
+
+  Future<void> _confirmarVolverPendiente(
+    BuildContext context,
+    WidgetRef ref,
+    String ticketId,
+  ) async {
+    final confirm = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('¿Estás seguro?'),
+        content: const Text(
+          'El ticket volverá a estado Pendiente para que otros técnicos puedan asignarlo.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('No'),
+          ),
+          ElevatedButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Sí'),
+          ),
+        ],
+      ),
+    );
+
+    if (confirm == true && context.mounted) {
+      await _cambiarEstado(context, ref, ticketId, 1);
+    }
   }
 
   Future<void> _cambiarEstado(
